@@ -91,7 +91,7 @@ itself is ~free, and the cost scales only with what you stored.
 
 ![What it costs to find something you already saved](images/ais_recall_cost.png)
 
-[*Compress the Access*](https://doi.org/10.5281/zenodo.20764255)
+[*Key Lookup versus File Search for a Coding Agent*](https://doi.org/10.5281/zenodo.20764255)
 
 Wire it into the agent as a skill: [`examples/ais.SKILL.md`](examples/ais.SKILL.md) teaches the agent to operate ais (recall before re-deriving, store what it worked out). It teaches the mechanism, not any keys or values, those are yours to choose.
 
@@ -105,7 +105,7 @@ while it waits; a model polling its own inbox pays an inference per check.
 
 ![What it costs to keep an agent waiting](images/iac_wakeup_cost.png)
 
-[*A Wakeup, Not a Broker*](https://doi.org/10.5281/zenodo.21206970)
+[*Waking a Harness-Invoked Agent*](https://doi.org/10.5281/zenodo.21206970)
 
 Wire it into the agent as a skill: [`examples/iac.SKILL.md`](examples/iac.SKILL.md) teaches the agent to wait on `iac recv` instead of polling.
 
@@ -224,4 +224,4 @@ the code, as long as migrations are backward-compatible (expand, then contract; 
 destructive migration is not reversible this way), and no change reaches
 production without passing the one approved build.
 
-[*Artifact Promotion as a Control Model*](https://doi.org/10.5281/zenodo.20451078)
+[*Artifact Promotion as a Control Model*](https://doi.org/10.5281/zenodo.20451077)
