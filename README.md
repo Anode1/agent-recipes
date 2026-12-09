@@ -17,10 +17,11 @@ check in the files.
 Some recipes are close to universal (test every feature, keep docs true); others
 are the author's choices for specific projects (plain C, SQL to JSON, plain
 builds). None are offered as absolutes: they are tips, take what fits your stack
-and drop what does not. Most are tool-agnostic; two lean on small tools the author
-wrote, [iac](https://github.com/Anode1/iac) (inter-agent messaging) and
-[ais](https://github.com/Anode1/ais) (associative memory). Some recipes link to a
-cost model or paper.
+and drop what does not. Most are tool-agnostic; three lean on small tools the author
+wrote, [iac](https://github.com/Anode1/iac) (inter-agent messaging),
+[ais](https://github.com/Anode1/ais) (associative memory), and
+[mincdp](https://github.com/Anode1/mincdp) (browser automation over CDP). Some
+recipes link to a cost model or paper.
 
 ## Foundations
 
@@ -108,9 +109,22 @@ while it waits; a model polling its own inbox pays an inference per check.
 
 Wire it into the agent as a skill: [`examples/iac.SKILL.md`](examples/iac.SKILL.md) teaches the agent to wait on `iac recv` instead of polling.
 
+### 6. Schedule, don't keep a session waiting
+
+**Say:** "every weekday at eight, prepare my brief and mail it to me"
+
+A task that belongs to a time needs no open session and no loop that re-reads
+the clock. `sched`, the scheduler in [iac](https://github.com/Anode1/iac/tree/main/time),
+takes the schedule in plain words and a systemd timer holds it; at the time, a
+message wakes a parked agent or starts a headless one. Between firings no
+process runs and no tokens are spent. Make the condition a shell check (a disk,
+a page, a test run) and the agent runs only when it is true.
+
+Wire it into the agent as a skill: [`iac-time`](https://github.com/Anode1/iac/blob/main/time/skills/iac-time/SKILL.md) teaches the agent to turn "remind me", "every Friday" and "tell me if" into scheduled tasks.
+
 ## The principle
 
-### 6. Plain code, no frameworks
+### 7. Plain code, no frameworks
 
 **Say:** "plain C, no frameworks"
 
@@ -132,7 +146,7 @@ framework layers.)
 The author's stack choices, one instance of *Plain code, no frameworks*, not
 prescriptions.
 
-### 7. Thin backend: SQL to JSON, no layers between
+### 8. Thin backend: SQL to JSON, no layers between
 
 **Say:** "return JSON straight from the query, one connection per request"
 
@@ -150,7 +164,7 @@ relational algebra; an ORM is a layer over it (*Plain code, no frameworks*) that
 for an agent is mostly cost. Fewer layers: fewer tokens to hold, fewer places to
 be wrong.
 
-### 8. MISRA-style C: stack-first, bounded, no heap
+### 9. MISRA-style C: stack-first, bounded, no heap
 
 **Say:** "stack-first, no heap, bounded buffers"
 
@@ -173,7 +187,7 @@ lets the code run unattended.
 
 Full rules: ais's [`STYLE.md`](https://github.com/Anode1/ais/blob/main/doc/dev/STYLE.md).
 
-### 9. Plain build: Makefile or Ant, nothing generated
+### 10. Plain build: Makefile or Ant, nothing generated
 
 **Say:** "plain Makefile for C, ant for Java, no autotools, no Maven"
 
@@ -197,7 +211,7 @@ The fuller C starter, with the one-file-per-concept layout and tests wired, is
 
 ## Shipping
 
-### 10. Build once, promote the same artifact
+### 11. Build once, promote the same artifact
 
 **Say:** "build once, promote the same artifact"
 
